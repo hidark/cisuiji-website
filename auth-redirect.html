@@ -1,414 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>邮箱验证成功 - 词随记 WordSnap</title>
-  <meta name="description" content="词随记邮箱验证成功页面">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>邮箱验证 · 词随记 WordSnap</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .container {
-      background: white;
-      border-radius: 24px;
-      padding: 48px 40px;
-      max-width: 560px;
-      width: 100%;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      text-align: center;
-      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .icon-wrapper {
-      width: 100px;
-      height: 100px;
-      margin: 0 auto 24px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-    }
-
-    @keyframes scaleIn {
-      from {
-        transform: scale(0);
-      }
-      to {
-        transform: scale(1);
-      }
-    }
-
-    .icon {
-      font-size: 56px;
-    }
-
-    h1 {
-      font-size: 32px;
-      color: #1a202c;
-      margin-bottom: 16px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
-    .subtitle {
-      font-size: 18px;
-      color: #718096;
-      margin-bottom: 40px;
-      line-height: 1.6;
-    }
-
-    .steps-card {
-      background: #f7fafc;
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 24px;
-      text-align: left;
-      border: 2px solid #e2e8f0;
-    }
-
-    .steps-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: #2d3748;
-      margin-bottom: 20px;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .steps-title::before {
-      content: '👉';
-      font-size: 20px;
-    }
-
-    .steps-list {
-      list-style: none;
-      counter-reset: step-counter;
-    }
-
-    .step-item {
-      counter-increment: step-counter;
-      position: relative;
-      padding: 16px 16px 16px 56px;
-      margin-bottom: 12px;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .step-item:hover {
-      transform: translateX(4px);
-      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
-    }
-
-    .step-item::before {
-      content: counter(step-counter);
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .step-text {
-      color: #2d3748;
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    .step-desc {
-      color: #718096;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    .note-card {
-      background: #fffbeb;
-      border: 1px solid #fbbf24;
-      border-radius: 12px;
-      padding: 20px;
-      margin-top: 24px;
-    }
-
-    .note-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: #92400e;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .note-content {
-      font-size: 14px;
-      color: #78350f;
-      line-height: 1.6;
-    }
-
-    .error-card {
-      background: #fff5f5;
-      border: 2px solid #fc8181;
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 24px;
-      display: none;
-    }
-
-    .error-icon {
-      font-size: 56px;
-      margin-bottom: 16px;
-    }
-
-    .error-title {
-      font-size: 24px;
-      color: #c53030;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .error-message {
-      font-size: 16px;
-      color: #742a2a;
-      line-height: 1.6;
-    }
-
-    .footer-links {
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .footer-link {
-      color: #667eea;
-      text-decoration: none;
-      font-size: 14px;
-      transition: color 0.2s;
-    }
-
-    .footer-link:hover {
-      color: #764ba2;
-      text-decoration: underline;
-    }
-
-    /* 响应式设计 */
-    @media (max-width: 480px) {
-      .container {
-        padding: 32px 24px;
-      }
-
-      h1 {
-        font-size: 24px;
-      }
-
-      .subtitle {
-        font-size: 16px;
-      }
-
-      .steps-card {
-        padding: 24px 20px;
-      }
-
-      .step-item {
-        padding: 12px 12px 12px 48px;
-      }
-
-      .step-item::before {
-        width: 28px;
-        height: 28px;
-        font-size: 13px;
-        left: 12px;
-      }
-
-      .step-text {
-        font-size: 15px;
-      }
-    }
-
-    /* 打印样式 */
-    @media print {
-      body {
-        background: white;
-      }
-
-      .container {
-        box-shadow: none;
-      }
-
-      .footer-links {
-        display: none;
-      }
-    }
+    *{box-sizing:border-box}
+    body{background:#f4f5fb;color:#222542;display:grid;place-items:center;min-height:100svh;margin:0;padding:22px;font:16px/1.75 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+    main{background:white;max-width:465px;width:100%;border-radius:22px;box-shadow:0 12px 48px #2e256b0c;padding:clamp(22px,5vw,38px);border:1px solid #e1e3ef}
+    strong,a{color:#5446cc}strong span{background:#594bd6;color:white;display:inline-grid;place-content:center;margin-right:10px;width:34px;height:34px;border-radius:10px}
+    h1{font-size:25px;line-height:1.35;margin:28px 0 8px}p{color:#555e79;margin:0 0 24px}
+    footer{border-top:1px solid #ebeaf4;padding-top:17px;font-size:13px;color:#616885}nav{display:flex;gap:20px;margin-top:16px;font-size:14px}
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 成功状态 -->
-    <div id="success-view">
-      <div class="icon-wrapper">
-        <div class="icon">✅</div>
-      </div>
-
-      <h1>邮箱验证成功！</h1>
-      <p class="subtitle">
-        您的邮箱已成功验证。现在您可以使用邮箱账号登录词随记扩展了。
-      </p>
-
-      <div class="steps-card">
-        <div class="steps-title">请按照以下步骤打开扩展</div>
-        <ul class="steps-list">
-          <li class="step-item">
-            <div class="step-text">点击浏览器右上角的扩展图标</div>
-            <div class="step-desc">图标形状像拼图 🧩</div>
-          </li>
-          <li class="step-item">
-            <div class="step-text">在扩展列表中找到"词随记-WordSnap"</div>
-            <div class="step-desc">或使用搜索功能快速查找</div>
-          </li>
-          <li class="step-item">
-            <div class="step-text">点击扩展图标打开，或点击齿轮图标选择"选项"</div>
-            <div class="step-desc">打开扩展的设置页面</div>
-          </li>
-          <li class="step-item">
-            <div class="step-text">使用您刚刚验证的邮箱账号登录</div>
-            <div class="step-desc">输入邮箱和密码即可开始使用</div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="note-card">
-        <div class="note-title">
-          💡 温馨提示
-        </div>
-        <div class="note-content">
-          如果您还没有安装"词随记 WordSnap"扩展，请先前往 Chrome 应用商店安装。安装完成后，按照上述步骤登录即可。
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <a href="#" class="footer-link" onclick="window.close(); return false;">关闭此页面</a>
-      </div>
-    </div>
-
-    <!-- 错误状态 -->
-    <div class="error-card" id="error-view">
-      <div class="error-icon">❌</div>
-      <h2 class="error-title">验证失败</h2>
-      <p class="error-message" id="error-message">
-        邮箱验证遇到问题，请重试或联系支持。
-      </p>
-      <div class="note-card" style="margin-top: 24px;">
-        <div class="note-title">
-          💡 可能的原因
-        </div>
-        <div class="note-content">
-          • 验证链接已过期（有效期 24 小时）<br>
-          • 验证链接已被使用<br>
-          • 网络连接问题
-        </div>
-      </div>
-      <div class="footer-links" style="margin-top: 24px; border-top: none;">
-        <a href="#" class="footer-link" onclick="window.close(); return false;">关闭此页面</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    /**
-     * 检查 URL 参数并显示相应的状态
-     * 支持从 hash (#) 或 query (?) 参数中读取
-     */
-    function checkVerificationStatus() {
-      // 优先读取 hash 参数（Supabase 通常使用 hash）
-      // 如果 hash 为空，则读取 query 参数（兼容性）
-      let params;
-      if (window.location.hash && window.location.hash.length > 1) {
-        // 移除开头的 # 号
-        const hash = window.location.hash.substring(1);
-        params = new URLSearchParams(hash);
-      } else {
-        params = new URLSearchParams(window.location.search);
-      }
-
-      const error = params.get('error');
-      const errorDescription = params.get('error_description');
-      const type = params.get('type');
-      const accessToken = params.get('access_token');
-
-      console.log('Verification params:', {
-        error,
-        errorDescription,
-        type,
-        hasAccessToken: !!accessToken,
-        source: window.location.hash ? 'hash' : 'query'
-      });
-
-      // 如果有错误，显示错误视图
-      if (error) {
-        document.getElementById('success-view').style.display = 'none';
-        document.getElementById('error-view').style.display = 'block';
-
-        const errorMessageEl = document.getElementById('error-message');
-        errorMessageEl.textContent = errorDescription || error || '验证失败，请重试。';
-
-        // 更新页面标题
-        document.title = '邮箱验证失败 - 词随记 WordSnap';
-      } else {
-        // 显示成功视图（默认已显示）
-        document.getElementById('success-view').style.display = 'block';
-        document.getElementById('error-view').style.display = 'none';
-      }
+<main>
+  <strong><span>词</span>词随记 WordSnap</strong>
+  <section role="status"><h1>邮箱验证</h1><p>请在邮箱中打开词随记发来的最新链接。若已完成验证，请返回 Chrome 插件登录。</p></section>
+  <footer>请勿转发验证邮件或分享验证链接。词随记不会在这个网页上要求输入密码。</footer>
+  <nav><a href="/">返回官网</a><a href="/privacy.html">隐私政策</a></nav>
+</main>
+<script>
+(() => {
+  const query = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const read = key => fragment.get(key) || query.get(key);
+  const clean = () => history.replaceState(null, '', location.pathname);
+  const show = (title, message) => {
+    document.title = title + ' · 词随记 WordSnap';
+    document.querySelector('h1').textContent = title;
+    document.querySelector('p').textContent = message;
+  };
+  if (read('error') || read('error_code') || read('error_description')) {
+    clean();
+    show('链接无效或已过期', '请回到词随记重新申请邮件，并打开最新的一封。');
+  } else if (query.has('code') && !location.hash) {
+    // PKCE recovery is completed inside the originating extension. Do not
+    // pass credentials to the site or load any external scripts here.
+    show('请在原浏览器中继续', '请使用发起重置的 Chrome 浏览器和同一份用户配置打开此链接。若未打开插件重置页，请更新词随记后重新申请邮件。');
+    const timer = setTimeout(clean, 15000);
+    document.addEventListener('wordsnap-recovery-opened', () => {
+      clearTimeout(timer);
+      clean();
+      show('请切换到词随记', '已打开插件重置页面。请在那里完成密码重置。');
+    }, {once: true});
+  } else {
+    clean();
+    if (read('type') === 'recovery') {
+      show('需要重新申请重置', '请使用新版词随记重新申请密码重置，并在同一浏览器中打开最新邮件。');
+    } else if (fragment.has('access_token') && ['signup', 'email', 'email_change'].includes(read('type'))) {
+      show('已收到邮箱验证回调', '请返回词随记插件，使用邮箱和密码登录。若仍提示未验证，请重新申请验证邮件。');
     }
-
-    // 页面加载完成后检查状态
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', checkVerificationStatus);
-    } else {
-      checkVerificationStatus();
-    }
-  </script>
-</body>
-</html>
+  }
+})();
+</script>
+</body></html>
